@@ -15,12 +15,13 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
     const problem: Problem = await res.json().catch(() => ({}));
     throw new Error(Object.values(problem.errors ?? {}).flat().join(' ') || problem.title || 'Request failed.');
   }
-  return res.json() as Promise<T>;
+  return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
 export const api = {
   franchises: () => request<Franchise[]>('/franchises'),
   createFranchise: (name: string) => request<Franchise>('/franchises', 'POST', { name }),
+  deleteFranchise: (id: number) => request<void>(`/franchises/${id}`, 'DELETE'),
   branches: (id: number) => request<Branch[]>(`/franchises/${id}/branches`),
   createBranch: (id: number, name: string) => request<Branch>(`/franchises/${id}/branches`, 'POST', { name }),
   products: (id: number) => request<Product[]>(`/branches/${id}/products`),
