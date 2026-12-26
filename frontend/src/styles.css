@@ -1,0 +1,6 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+nav,form,li{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+ul{list-style:none;padding:0} li{padding:.5rem 0;border-bottom:1px solid #8884}
+input,button{font:inherit;padding:.4rem .7rem}
+.error{color:#d33}.ok{color:#2a8a4a}
