@@ -51,6 +51,22 @@ public class ApiTests : IDisposable
         Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
     }
 
+    [Fact]
+    public async Task Delete_removes_franchise_and_its_branches()
+    {
+        var f = await Post<FranchiseDto>("/api/franchises", new { name = "Acme" });
+        var b = await Post<BranchDto>($"/api/franchises/{f.Id}/branches", new { name = "North" });
+
+        var res = await _client.DeleteAsync($"/api/franchises/{f.Id}");
+        Assert.Equal(HttpStatusCode.NoContent, res.StatusCode);
+
+        var products = await _client.GetAsync($"/api/branches/{b.Id}/products");
+        Assert.Equal(HttpStatusCode.NotFound, products.StatusCode);
+
+        var again = await _client.DeleteAsync($"/api/franchises/{f.Id}");
+        Assert.Equal(HttpStatusCode.NotFound, again.StatusCode);
+    }
+
     private async Task<T> Post<T>(string url, object body)
     {
         var res = await _client.PostAsJsonAsync(url, body);
