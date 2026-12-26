@@ -26,11 +26,10 @@ Frontend:
     npm run dev
 
 ## Migrations (SQL Server)
-Create the first migration **before the first run**, then commit the `Migrations` folder.
+The initial migration is included and is applied automatically on startup. To apply it manually:
 
     dotnet tool install --global dotnet-ef --version 8.0.11
     cd backend/src/Franchises.Api
-    dotnet ef migrations add InitialCreate
     dotnet ef database update
 
 If the app already created the database without migrations, drop it first (`dotnet ef database drop`).
