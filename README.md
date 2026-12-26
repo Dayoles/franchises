@@ -46,3 +46,4 @@ Minimal API: `Endpoints` (HTTP), `Contracts` (DTOs and validation), `Data` (enti
 | GET, POST | /api/franchises/{franchiseId}/branches |
 | GET, POST | /api/branches/{branchId}/products |
 | PATCH | /api/products/{id}/stock |
+| DELETE | /api/franchises/{franchiseId} |

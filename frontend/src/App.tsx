@@ -84,6 +84,25 @@ function StockRow({ product, reload }: { product: Product; reload: () => Promise
   );
 }
 
+function DeleteFranchise({ franchise, reload }: { franchise: Franchise; reload: () => Promise<void> }) {
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState('');
+
+  async function remove() {
+    if (!window.confirm(`Delete "${franchise.name}" with all its branches and products?`)) return;
+    setDeleting(true); setError('');
+    try { await api.deleteFranchise(franchise.id); await reload(); }
+    catch (e) { setError(message(e)); setDeleting(false); }
+  }
+
+  return (
+    <>
+      <button disabled={deleting} onClick={remove}>{deleting ? 'Deleting…' : 'Delete'}</button>
+      {error && <small role="alert" className="error">{error}</small>}
+    </>
+  );
+}
+
 export default function App() {
   const [franchise, setFranchise] = useState<Franchise>();
   const [branch, setBranch] = useState<Branch>();
@@ -99,7 +118,12 @@ export default function App() {
       </nav>
       {!franchise ? (
         <Screen<Franchise> key="f" title="Franchises" load={api.franchises} create={n => api.createFranchise(n)}
-          render={f => <button onClick={() => setFranchise(f)}>{f.name}</button>} />
+          render={(f, reload) => (
+            <>
+              <button onClick={() => setFranchise(f)}>{f.name}</button>
+              <DeleteFranchise franchise={f} reload={reload} />
+            </>
+          )} />
       ) : !branch ? (
         <Screen<Branch> key="b" title="Branches" load={loadBranches} create={n => api.createBranch(franchise.id, n)}
           render={b => <button onClick={() => setBranch(b)}>{b.name}</button>} />

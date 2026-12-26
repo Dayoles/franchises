@@ -5,7 +5,7 @@
 - SQL Server by default, SQLite for quick runs and tests.
 
 ## Trade-offs and limitations
-- No authentication, pagination, edit or delete.
+- No authentication, pagination, edit; only franchises can be deleted.
 - Concurrent stock updates: last write wins.
 - SQLite uses EnsureCreated; migrations target SQL Server only.
 - No frontend tests. Swagger is enabled in every environment for review purposes.
