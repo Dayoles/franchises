@@ -21,6 +21,13 @@ public static class Endpoints
             return Results.Created($"/api/franchises/{item.Id}", new FranchiseDto(item.Id, item.Name));
         }).WithSummary("Create a franchise");
 
+        api.MapDelete("/franchises/{franchiseId:int}", async (int franchiseId, AppDbContext db) =>
+        {
+            // Branches and products are removed by the database cascade.
+            var deleted = await db.Franchises.Where(x => x.Id == franchiseId).ExecuteDeleteAsync();
+            return deleted == 0 ? Missing("Franchise") : Results.NoContent();
+        }).WithSummary("Delete a franchise with its branches and products");
+
         api.MapGet("/franchises/{franchiseId:int}/branches", async (int franchiseId, AppDbContext db) =>
         {
             if (!await db.Franchises.AnyAsync(x => x.Id == franchiseId)) return Missing("Franchise");
